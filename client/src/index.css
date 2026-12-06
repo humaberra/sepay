@@ -1,0 +1,14 @@
+/* Ortak tema değişkenleri. Azra (Figma/tema sorumlusu) burayı geliştirecek. */
+:root {
+  --color-primary: #0f766e;   /* teal */
+  --color-positive: #16a34a;  /* alacaklı (yeşil) */
+  --color-negative: #dc2626;  /* borçlu (kırmızı) */
+  --color-bg: #f8fafc;
+  --color-text: #0f172a;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }

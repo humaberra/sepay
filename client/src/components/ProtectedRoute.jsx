@@ -1,0 +1,11 @@
+import { Navigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext.jsx';
+
+// Giriş yapmamış kullanıcıyı /login sayfasına yönlendirir.
+// Kullanım (App.jsx içinde):
+//   <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+export default function ProtectedRoute({ children }) {
+  const { user } = useAuth();
+  if (!user) return <Navigate to="/login" replace />;
+  return children;
+}
