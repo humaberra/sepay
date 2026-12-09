@@ -1,0 +1,38 @@
+### Sağlık kontrolü
+GET http://localhost:5000/api/health
+
+### Kayıt ol
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Hüma Berra",
+  "email": "huma@test.com",
+  "password": "12345678"
+}
+
+### Giriş yap (token'ı bir sonraki istek otomatik kullanır)
+# @name login
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "huma@test.com",
+  "password": "12345678"
+}
+
+### Ben kimim? (token gerekir)
+GET http://localhost:5000/api/users/me
+Authorization: Bearer {{login.response.body.token}}
+
+### Yanlış şifre (401 dönmeli)
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "huma@test.com",
+  "password": "yanlis-sifre"
+}
+
+### Token olmadan (401 dönmeli)
+GET http://localhost:5000/api/users/me

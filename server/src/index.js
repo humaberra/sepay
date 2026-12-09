@@ -2,6 +2,8 @@ import 'dotenv/config'; // .env dosyasındaki değerleri process.env'e yükler
 import express from 'express';
 import cors from 'cors';
 import { connectDB } from './config/db.js';
+import authRoutes from './routes/auth.routes.js';
+import userRoutes from './routes/users.routes.js';
 
 const app = express();
 
@@ -17,9 +19,10 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', message: '$ePay API çalışıyor' });
 });
 
-// Modül route'ları buraya eklenecek, örneğin:
-// app.use('/api/auth', authRoutes);
-// app.use('/api/groups', groupRoutes);
+// Modül route'ları
+app.use('/api/auth', authRoutes);
+app.use('/api/users', userRoutes);
+// app.use('/api/groups', groupRoutes);   ← sıradaki adım
 
 // ---------- Bulunamayan adresler (404) ----------
 app.use((req, res) => {
@@ -30,7 +33,8 @@ app.use((req, res) => {
 // Bir route'ta hata fırlatılırsa (throw) Express onu buraya getirir.
 // 4 parametre alması Express'e bunun hata middleware'i olduğunu söyler.
 app.use((err, req, res, next) => {
-  console.error(err);
+   // Sadece beklenmedik sunucu hatalarını (500) terminale yaz; 400/401/404 gibi beklenen hataları değil
+  if (!err.status || err.status >= 500) console.error(err);
   res.status(err.status || 500).json({ error: err.message || 'Sunucu hatası' });
 });
 

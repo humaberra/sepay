@@ -11,3 +11,14 @@ const userSchema = new mongoose.Schema(
 );
 
 export default mongoose.model('User', userSchema);
+
+
+// Kullanıcıyı istemciye gönderilecek güvenli hale çevirir (passwordHash ASLA gönderilmez).
+export function toPublicUser(user) {
+  return {
+    id: user._id.toString(),
+    name: user.name,
+    email: user.email,
+    avatarColor: user.avatarColor,
+  };
+}
