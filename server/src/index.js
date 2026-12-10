@@ -4,6 +4,7 @@ import cors from 'cors';
 import { connectDB } from './config/db.js';
 import authRoutes from './routes/auth.routes.js';
 import userRoutes from './routes/users.routes.js';
+import groupRoutes from './routes/groups.routes.js';
 
 const app = express();
 
@@ -22,7 +23,7 @@ app.get('/api/health', (req, res) => {
 // Modül route'ları
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
-// app.use('/api/groups', groupRoutes);   ← sıradaki adım
+app.use('/api/groups', groupRoutes);
 
 // ---------- Bulunamayan adresler (404) ----------
 app.use((req, res) => {
