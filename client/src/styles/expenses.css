@@ -60,3 +60,67 @@
   .page { padding: 16px; }
   .actions .btn { flex: 1; }
 }
+
+/* ---------- Group page header + tabs ---------- */
+.group-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.group-header .btn { text-decoration: none; }
+.invite-code { font-family: ui-monospace, monospace; letter-spacing: 1px; color: var(--color-primary); }
+
+.tabs { display: flex; gap: 4px; border-bottom: 2px solid var(--color-border); margin-bottom: 16px; overflow-x: auto; }
+.tab {
+  font: inherit; background: none; border: 0; cursor: pointer;
+  padding: 10px 16px; color: var(--color-muted);
+  border-bottom: 2px solid transparent; margin-bottom: -2px;
+}
+.tab:hover { color: var(--color-text); }
+.tab-active { color: var(--color-primary); border-bottom-color: var(--color-primary); font-weight: 600; }
+
+/* ---------- Filter bar ---------- */
+.filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.filter-bar input, .filter-bar select {
+  font: inherit; font-size: 14px; padding: 8px 10px;
+  border: 1px solid var(--color-border); border-radius: 8px; background: #fff;
+}
+.filter-search { flex: 1; min-width: 160px; }
+.btn-small { padding: 6px 12px; font-size: 14px; }
+
+/* ---------- Expense list ---------- */
+.expense-list { list-style: none; margin: 0; padding: 0; }
+.expense-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 0; border-bottom: 1px solid var(--color-border);
+}
+.expense-info { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.expense-info small { font-size: 13px; }
+.expense-amount { display: flex; flex-direction: column; align-items: flex-end; white-space: nowrap; }
+.expense-actions { display: flex; gap: 4px; }
+.icon-btn {
+  background: none; border: 0; cursor: pointer; font-size: 16px;
+  padding: 6px 8px; border-radius: 6px; text-decoration: none; color: var(--color-text);
+}
+.icon-btn:hover { background: var(--color-bg); }
+.expense-total { text-align: right; margin: 12px 0 0; }
+.empty { text-align: center; padding: 24px 0; }
+
+/* ---------- Modal ---------- */
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
+  display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 100;
+}
+.modal { width: 100%; max-width: 400px; }
+.modal h3 { margin: 0 0 8px; }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; bottom: 24px; right: 24px; z-index: 200;
+  padding: 12px 18px; border-radius: 8px; color: #fff; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+.toast-success { background: var(--color-positive); }
+.toast-error { background: var(--color-negative); }
+
+@media (max-width: 600px) {
+  .expense-item { flex-wrap: wrap; }
+  .expense-amount { align-items: flex-start; }
+  .toast { left: 16px; right: 16px; bottom: 16px; }
+}

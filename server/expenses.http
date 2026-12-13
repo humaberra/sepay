@@ -1,6 +1,16 @@
 ### ================= EXPENSES (Module B — Azra) =================
 ### Run the requests from top to bottom (click "Send Request").
 
+### 0) Register the test user (if it says the e-mail already exists, that's fine — go to step 1)
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Hüma Berra",
+  "email": "huma@test.com",
+  "password": "12345678"
+}
+
 ### 1) Log in
 # @name login
 POST http://localhost:5000/api/auth/login
