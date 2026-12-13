@@ -1,0 +1,62 @@
+/* expenses.css — styles for Module B screens (Azra) */
+
+.page { padding: 24px; max-width: 1000px; margin: 0 auto; }
+.page-narrow { max-width: 560px; }
+.page h1 { margin: 0 0 4px; }
+.muted { color: var(--color-muted); margin: 0 0 16px; }
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+/* ---------- Form ---------- */
+.expense-form { display: flex; flex-direction: column; gap: 14px; }
+.row { display: flex; gap: 12px; flex-wrap: wrap; }
+.grow { flex: 1; min-width: 140px; }
+
+.field { display: flex; flex-direction: column; gap: 6px; border: 0; padding: 0; margin: 0; }
+.field > span { font-size: 14px; font-weight: 600; }
+.field input, .field select {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: #fff;
+}
+.field input:focus, .field select:focus { outline: 2px solid var(--color-primary); outline-offset: -1px; }
+
+.rate-box {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 12px; border-radius: 8px;
+  background: var(--color-primary-soft);
+  font-size: 14px;
+}
+
+/* Participant checkboxes shown as chips */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border-radius: 999px;
+  border: 1px solid var(--color-border); cursor: pointer; user-select: none;
+}
+.chip input { accent-color: var(--color-primary); }
+.chip-on { background: var(--color-primary-soft); border-color: var(--color-primary); }
+
+.preview {
+  padding: 12px; border-radius: 8px; border: 1px dashed var(--color-primary);
+  display: flex; flex-direction: column; gap: 4px;
+}
+
+.actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+.error { color: var(--color-negative); font-size: 13px; }
+.banner { padding: 10px 12px; border-radius: 8px; background: #fef2f2; }
+
+@media (max-width: 600px) {
+  .page { padding: 16px; }
+  .actions .btn { flex: 1; }
+}

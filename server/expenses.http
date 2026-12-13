@@ -1,0 +1,104 @@
+### ================= EXPENSES (Module B — Azra) =================
+### Run the requests from top to bottom (click "Send Request").
+
+### 1) Log in
+# @name login
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "huma@test.com",
+  "password": "12345678"
+}
+
+### 2) Create a test group
+# @name createGroup
+POST http://localhost:5000/api/groups
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
+
+{
+  "name": "Expense Test",
+  "type": "Trip"
+}
+
+### 3) Add a TRY expense (100,00 ₺ → 10000 kuruş)
+# @name addExpense
+POST http://localhost:5000/api/groups/{{createGroup.response.body._id}}/expenses
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
+
+{
+  "description": "Groceries",
+  "category": "Food",
+  "currency": "TRY",
+  "originalAmount": 10000,
+  "paidBy": "{{login.response.body.user.id}}",
+  "participants": ["{{login.response.body.user.id}}"]
+}
+
+### 4) Add a EUR expense with live rate (45,00 € → 4500)
+POST http://localhost:5000/api/groups/{{createGroup.response.body._id}}/expenses
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
+
+{
+  "description": "Museum tickets",
+  "category": "Entertainment",
+  "currency": "EUR",
+  "originalAmount": 4500,
+  "paidBy": "{{login.response.body.user.id}}",
+  "participants": ["{{login.response.body.user.id}}"]
+}
+
+### 5) Add a EUR expense with a manual rate
+POST http://localhost:5000/api/groups/{{createGroup.response.body._id}}/expenses
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
+
+{
+  "description": "Taxi",
+  "category": "Transport",
+  "currency": "EUR",
+  "originalAmount": 2000,
+  "exchangeRate": 36.5,
+  "paidBy": "{{login.response.body.user.id}}",
+  "participants": ["{{login.response.body.user.id}}"]
+}
+
+### 6) List all expenses
+GET http://localhost:5000/api/groups/{{createGroup.response.body._id}}/expenses
+Authorization: Bearer {{login.response.body.token}}
+
+### 7) List with filters (category + search)
+GET http://localhost:5000/api/groups/{{createGroup.response.body._id}}/expenses?category=Food&q=groc
+Authorization: Bearer {{login.response.body.token}}
+
+### 8) Get one expense
+GET http://localhost:5000/api/expenses/{{addExpense.response.body._id}}
+Authorization: Bearer {{login.response.body.token}}
+
+### 9) Edit the expense (new amount: 150,00 ₺)
+PUT http://localhost:5000/api/expenses/{{addExpense.response.body._id}}
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
+
+{
+  "originalAmount": 15000
+}
+
+### 10) Error test: no participants (should return 400)
+POST http://localhost:5000/api/groups/{{createGroup.response.body._id}}/expenses
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
+
+{
+  "description": "Broken",
+  "originalAmount": 1000,
+  "paidBy": "{{login.response.body.user.id}}",
+  "participants": []
+}
+
+### 11) Delete the expense
+DELETE http://localhost:5000/api/expenses/{{addExpense.response.body._id}}
+Authorization: Bearer {{login.response.body.token}}

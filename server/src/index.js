@@ -5,6 +5,7 @@ import { connectDB } from './config/db.js';
 import authRoutes from './routes/auth.routes.js';
 import userRoutes from './routes/users.routes.js';
 import groupRoutes from './routes/groups.routes.js';
+import expenseRoutes from './routes/expenses.routes.js';
 
 const app = express();
 
@@ -24,6 +25,7 @@ app.get('/api/health', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/groups', groupRoutes);
+app.use('/api', expenseRoutes); // /api/groups/:groupId/expenses ve /api/expenses/:id
 
 // ---------- Bulunamayan adresler (404) ----------
 app.use((req, res) => {
