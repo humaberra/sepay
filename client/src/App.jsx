@@ -1,5 +1,8 @@
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
+import { useAuth } from './context/AuthContext.jsx';
+import LoginPage from './pages/LoginPage.jsx';
+import RegisterPage from './pages/RegisterPage.jsx';
 
 // Sayfalar henüz yazılmadı; her modül kendi sayfasını pages/ klasörüne ekleyip
 // buradaki geçici <Placeholder> bileşenini değiştirecek.
@@ -8,12 +11,15 @@ function Placeholder({ title }) {
 }
 
 export default function App() {
+  const { user } = useAuth();
+
   return (
     <Routes>
       {/* Herkese açık sayfalar */}
       <Route path="/" element={<Placeholder title="$ePay – Landing" />} />
-      <Route path="/login" element={<Placeholder title="Giriş" />} />
-      <Route path="/register" element={<Placeholder title="Kayıt" />} />
+      {/* Giriş yapmış kullanıcı /login veya /register'a giderse dashboard'a yönlendir */}
+      <Route path="/login" element={user ? <Navigate to="/dashboard" replace /> : <LoginPage />} />
+      <Route path="/register" element={user ? <Navigate to="/dashboard" replace /> : <RegisterPage />} />
 
       {/* Giriş gerektiren sayfalar */}
       <Route path="/dashboard" element={<ProtectedRoute><Placeholder title="Dashboard" /></ProtectedRoute>} />
