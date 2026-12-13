@@ -55,7 +55,7 @@ export default function GroupPage() {
         <div>
           <h1>{TYPE_ICONS[group.type] || '👥'} {group.name}</h1>
           <p className="muted">
-            {group.members.length} members · invite code: <b className="invite-code">{group.inviteCode}</b>
+            {group.members.length} {group.members.length === 1 ? 'member' : 'members'} · invite code: <b className="invite-code">{group.inviteCode}</b>
           </p>
         </div>
         <Link to={`/groups/${group._id}/expenses/new`} className="btn btn-primary">+ Add expense</Link>
