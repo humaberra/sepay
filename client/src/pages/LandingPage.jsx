@@ -53,7 +53,6 @@ export default function LandingPage() {
         ))}
       </section>
 
-      <footer className="landing-footer muted">$ePay · Web Programming Project 2026</footer>
     </div>
   );
 }

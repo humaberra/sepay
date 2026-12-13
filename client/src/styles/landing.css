@@ -24,7 +24,6 @@
 .feature p { margin: 0; font-size: 15px; }
 .feature-icon { font-size: 28px; }
 
-.landing-footer { text-align: center; padding: 24px; margin-top: auto; font-size: 14px; }
 
 @media (max-width: 600px) {
   .landing-top { padding: 16px; }
