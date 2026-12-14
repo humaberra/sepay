@@ -13,17 +13,17 @@ import { httpError } from '../utils/httpError.js';
 export async function requireAuth(req, res, next) {
   const header = req.headers.authorization || '';
   const token = header.startsWith('Bearer ') ? header.slice(7) : null;
-  if (!token) throw httpError(401, 'Giriş yapmanız gerekiyor');
+  if (!token) throw httpError(401, 'You need to log in');
 
   let payload;
   try {
     payload = jwt.verify(token, process.env.JWT_SECRET); // { id: '...' }
   } catch {
-    throw httpError(401, 'Oturum geçersiz veya süresi dolmuş');
+    throw httpError(401, 'Your session is invalid or has expired');
   }
 
   const user = await User.findById(payload.id).lean();
-  if (!user) throw httpError(401, 'Kullanıcı bulunamadı');
+  if (!user) throw httpError(401, 'User not found');
 
   req.user = {
     id: user._id.toString(),
