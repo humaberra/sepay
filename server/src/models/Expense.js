@@ -22,7 +22,7 @@ const shareSchema = new mongoose.Schema(
 
 const expenseSchema = new mongoose.Schema(
   {
-    group: { type: mongoose.Schema.Types.ObjectId, ref: 'Group', required: true, index: true },
+    group: { type: mongoose.Schema.Types.ObjectId, ref: 'Group', required: true },
     description: { type: String, required: true, trim: true, maxlength: 100 },
     category: { type: String, enum: CATEGORIES, default: 'Other' },
 
@@ -32,7 +32,11 @@ const expenseSchema = new mongoose.Schema(
     // What the user actually entered, e.g. 4500 = 45.00 €
     originalAmount: { type: Number, required: true, min: 1, validate: integer },
     currency: { type: String, enum: CURRENCIES, default: 'TRY' },
-    exchangeRate: { type: Number, default: 1, min: 0 }, // 1 unit of currency = ? TRY (1 for TRY)
+    exchangeRate: { // 1 unit of currency = ? TRY (1 for TRY)
+      type: Number,
+      default: 1,
+      validate: { validator: (rate) => rate > 0, message: 'Döviz kuru 0\'dan büyük olmalı' },
+    },
 
     paidBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
     date: { type: Date, default: Date.now },
@@ -49,6 +53,17 @@ const expenseSchema = new mongoose.Schema(
   },
   { timestamps: true } // adds createdAt and updatedAt automatically
 );
+
+// The list query filters by group and sorts by date → one combined index
+expenseSchema.index({ group: 1, date: -1 });
+
+// Safety check: the shares must always add up to the total amount
+expenseSchema.pre('validate', function () {
+  const total = this.shares.reduce((sum, share) => sum + share.amount, 0);
+  if (this.shares.length > 0 && total !== this.amount) {
+    this.invalidate('shares', 'Payların toplamı tutara eşit olmalı');
+  }
+});
 
 export const Expense = mongoose.model('Expense', expenseSchema);
 export default Expense;

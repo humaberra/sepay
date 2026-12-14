@@ -11,7 +11,7 @@
 //   exchangeRate is only sent when the user enters the rate manually.
 import { Router } from 'express';
 import mongoose from 'mongoose';
-import Expense from '../models/Expense.js';
+import Expense, { CATEGORIES } from '../models/Expense.js';
 import { requireAuth } from '../middleware/auth.js';
 import { requireGroupMember, loadGroupAsMember } from '../middleware/membership.js';
 import { splitEqually } from '../services/splitService.js';
@@ -33,6 +33,7 @@ async function buildExpenseData(body, group, oldExpense) {
   const originalAmount = Number(body.originalAmount);
 
   if (!description || !description.trim()) throw httpError(400, 'Açıklama gerekli');
+  if (category && !CATEGORIES.includes(category)) throw httpError(400, `Geçersiz kategori: ${category}`);
 
   // Are the payer and all participants members of this group?
   const memberIds = group.members.map((m) => m.toString());
@@ -69,6 +70,13 @@ async function findExpenseForMember(id, userId) {
   return { expense, group };
 }
 
+// "2026-11-01" → Date (UTC midnight). Invalid text → 400 instead of a database error
+function parseDay(text) {
+  const date = new Date(text);
+  if (Number.isNaN(date.getTime())) throw httpError(400, `Geçersiz tarih: ${text}`);
+  return date;
+}
+
 // Escape special characters like "(" so the search does not crash
 function escapeRegex(text) {
   return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -80,14 +88,18 @@ router.get('/groups/:groupId/expenses', requireAuth, requireGroupMember, async (
   const { member, category, from, to, q } = req.query;
   const filter = { group: req.group._id };
 
-  if (member) filter.$or = [{ paidBy: member }, { 'shares.user': member }]; // payer or participant
+  if (member) {
+    if (!mongoose.isValidObjectId(member)) throw httpError(400, 'Geçersiz üye filtresi');
+    filter.$or = [{ paidBy: member }, { 'shares.user': member }]; // payer or participant
+  }
   if (category) filter.category = category;
   if (from || to) {
     filter.date = {};
-    if (from) filter.date.$gte = new Date(from);
+    // Dates are saved as UTC midnight ("2026-11-01" → 2026-11-01T00:00Z), so the range uses UTC too
+    if (from) filter.date.$gte = parseDay(from);
     if (to) {
-      const end = new Date(to);
-      end.setHours(23, 59, 59, 999); // include the whole end day
+      const end = parseDay(to);
+      end.setUTCHours(23, 59, 59, 999); // include the whole end day
       filter.date.$lte = end;
     }
   }

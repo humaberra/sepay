@@ -36,6 +36,8 @@ app.use((req, res) => {
 // Bir route'ta hata fırlatılırsa (throw) Express onu buraya getirir.
 // 4 parametre alması Express'e bunun hata middleware'i olduğunu söyler.
 app.use((err, req, res, next) => {
+  // Mongoose doğrulama hataları (ör. çok uzun açıklama, geçersiz id) kullanıcı hatasıdır → 400
+  if (!err.status && (err.name === 'ValidationError' || err.name === 'CastError')) err.status = 400;
    // Sadece beklenmedik sunucu hatalarını (500) terminale yaz; 400/401/404 gibi beklenen hataları değil
   if (!err.status || err.status >= 500) console.error(err);
   res.status(err.status || 500).json({ error: err.message || 'Sunucu hatası' });

@@ -14,7 +14,13 @@ import '../styles/expenses.css';
 export const CATEGORIES = ['Food', 'Rent', 'Bills', 'Transport', 'Shopping', 'Entertainment', 'Other'];
 const CURRENCIES = ['TRY', 'EUR', 'USD', 'GBP'];
 
-const today = () => new Date().toISOString().slice(0, 10); // "2026-12-13"
+// Today's date in the user's LOCAL time, e.g. "2026-12-13"
+// (toISOString() would give yesterday's date between 00:00 and 03:00 in Turkey)
+const today = () => {
+  const d = new Date();
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+};
 
 export default function ExpenseForm({ members, initial, defaultPayer, onSubmit, onCancel, submitting }) {
   // ---------- Form fields ----------
