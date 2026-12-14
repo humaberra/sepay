@@ -3,6 +3,9 @@ import ProtectedRoute from './components/ProtectedRoute.jsx';
 import { useAuth } from './context/AuthContext.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import RegisterPage from './pages/RegisterPage.jsx';
+import ExpenseFormPage from './pages/ExpenseFormPage.jsx';
+import GroupPage from './pages/GroupPage.jsx';
+import LandingPage from './pages/LandingPage.jsx';
 
 // Sayfalar henüz yazılmadı; her modül kendi sayfasını pages/ klasörüne ekleyip
 // buradaki geçici <Placeholder> bileşenini değiştirecek.
@@ -16,7 +19,7 @@ export default function App() {
   return (
     <Routes>
       {/* Herkese açık sayfalar */}
-      <Route path="/" element={<Placeholder title="$ePay – Landing" />} />
+      <Route path="/" element={<LandingPage />} />
       {/* Giriş yapmış kullanıcı /login veya /register'a giderse dashboard'a yönlendir */}
       <Route path="/login" element={user ? <Navigate to="/dashboard" replace /> : <LoginPage />} />
       <Route path="/register" element={user ? <Navigate to="/dashboard" replace /> : <RegisterPage />} />
@@ -25,9 +28,9 @@ export default function App() {
       <Route path="/dashboard" element={<ProtectedRoute><Placeholder title="Dashboard" /></ProtectedRoute>} />
       <Route path="/groups/new" element={<ProtectedRoute><Placeholder title="Grup oluştur" /></ProtectedRoute>} />
       <Route path="/groups/join" element={<ProtectedRoute><Placeholder title="Gruba katıl" /></ProtectedRoute>} />
-      <Route path="/groups/:id" element={<ProtectedRoute><Placeholder title="Grup detayı" /></ProtectedRoute>} />
-      <Route path="/groups/:id/expenses/new" element={<ProtectedRoute><Placeholder title="Harcama ekle" /></ProtectedRoute>} />
-      <Route path="/expenses/:id/edit" element={<ProtectedRoute><Placeholder title="Harcama düzenle" /></ProtectedRoute>} />
+      <Route path="/groups/:id" element={<ProtectedRoute><GroupPage /></ProtectedRoute>} />
+      <Route path="/groups/:id/expenses/new" element={<ProtectedRoute><ExpenseFormPage mode="new" /></ProtectedRoute>} />
+      <Route path="/expenses/:id/edit" element={<ProtectedRoute><ExpenseFormPage mode="edit" /></ProtectedRoute>} />
       <Route path="/profile" element={<ProtectedRoute><Placeholder title="Profil" /></ProtectedRoute>} />
 
       <Route path="*" element={<Placeholder title="Sayfa bulunamadı" />} />
