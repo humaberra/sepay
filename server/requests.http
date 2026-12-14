@@ -96,6 +96,28 @@ Authorization: Bearer {{login2.response.body.token}}
 DELETE http://localhost:5000/api/groups/{{createGroup.response.body._id}}
 Authorization: Bearer {{login2.response.body.token}}
 
+### ================= PROFİL =================
+
+### Profili güncelle
+PUT http://localhost:5000/api/users/me
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
+
+{
+  "name": "Hüma Berra K.",
+  "avatarColor": "#7c3aed"
+}
+
+### Şifre değiştir (yanlış mevcut şifre → 400)
+PUT http://localhost:5000/api/users/me/password
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
+
+{
+  "currentPassword": "yanlis-sifre",
+  "newPassword": "yenisifre123"
+}
+
 ### ================= MODÜL C: BAKİYELER, ÖDEMELER, RAPORLAR =================
 # Önce ikinci kullanıcı grupta olmalı: yukarıdaki "davet koduyla katılır" isteğini
 # (gerekirse tekrar) gönder. Sonra aşağıdan sırayla devam et.

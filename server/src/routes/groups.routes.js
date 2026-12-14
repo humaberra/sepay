@@ -22,10 +22,10 @@ function validateGroupInput(body) {
   const description = String(body?.description ?? '').trim();
   const type = body?.type ?? 'Other';
 
-  if (!name) throw httpError(400, 'Grup adı zorunludur');
-  if (name.length > 50) throw httpError(400, 'Grup adı en fazla 50 karakter olabilir');
+  if (!name) throw httpError(400, 'Group name is required');
+  if (name.length > 50) throw httpError(400, 'Group name can be at most 50 characters');
   if (!GROUP_TYPES.includes(type)) {
-    throw httpError(400, `Grup türü şunlardan biri olmalı: ${GROUP_TYPES.join(', ')}`);
+    throw httpError(400, `Group type must be one of: ${GROUP_TYPES.join(', ')}`);
   }
   return { name, description, type };
 }
@@ -40,7 +40,7 @@ async function generateUniqueInviteCode() {
     const taken = await Group.exists({ inviteCode: code });
     if (!taken) return code;
   }
-  throw httpError(500, 'Davet kodu üretilemedi, tekrar deneyin');
+  throw httpError(500, 'Could not generate an invite code, please try again');
 }
 
 function isMember(group, userId) {
@@ -75,11 +75,11 @@ router.post('/', async (req, res) => {
 // Gövde: { inviteCode }
 router.post('/join', async (req, res) => {
   const code = String(req.body?.inviteCode ?? '').trim().toUpperCase();
-  if (code.length !== 6) throw httpError(400, 'Davet kodu 6 karakter olmalı');
+  if (code.length !== 6) throw httpError(400, 'Invite code must be 6 characters');
 
   const group = await Group.findOne({ inviteCode: code });
-  if (!group) throw httpError(404, 'Bu koda ait grup bulunamadı');
-  if (isMember(group, req.user.id)) throw httpError(409, 'Zaten bu grubun üyesisiniz');
+  if (!group) throw httpError(404, 'No group found with this invite code');
+  if (isMember(group, req.user.id)) throw httpError(409, 'You are already a member of this group');
 
   group.members.push(req.user.id);
   await group.save();
@@ -105,7 +105,7 @@ router.put('/:id', requireGroupMember, async (req, res) => {
 // DELETE /api/groups/:id → grubu siler (sadece oluşturan kişi)
 router.delete('/:id', requireGroupMember, async (req, res) => {
   if (req.group.createdBy.toString() !== req.user.id) {
-    throw httpError(403, 'Grubu sadece oluşturan kişi silebilir');
+    throw httpError(403, 'Only the group creator can delete the group');
   }
   const groupId = req.group._id;
   // Gruba ait harcama ve ödemeleri de sil (Modül B ve C'nin koleksiyonları)
@@ -118,7 +118,7 @@ router.delete('/:id', requireGroupMember, async (req, res) => {
 // POST /api/groups/:id/leave → gruptan ayrılır
 router.post('/:id/leave', requireGroupMember, async (req, res) => {
   if (req.group.createdBy.toString() === req.user.id) {
-    throw httpError(400, 'Grubu oluşturan kişi ayrılamaz; isterseniz grubu silebilirsiniz');
+    throw httpError(400, 'The group creator cannot leave the group, but can delete it');
   }
   req.group.members = req.group.members.filter((m) => m.toString() !== req.user.id);
   await req.group.save();

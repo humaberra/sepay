@@ -9,7 +9,7 @@ const SUPPORTED = ['TRY', 'EUR', 'USD', 'GBP'];
 // How many TRY is 1 unit of the currency? (e.g. EUR → 38.25)
 export async function getRateToTRY(currency) {
   if (!SUPPORTED.includes(currency)) {
-    throw httpError(400, `Desteklenmeyen para birimi: ${currency}`);
+    throw httpError(400, `Unsupported currency: ${currency}`);
   }
   if (currency === 'TRY') return 1;
 
@@ -22,12 +22,12 @@ export async function getRateToTRY(currency) {
     data = await res.json();
   } catch (err) {
     console.error('Frankfurter error:', err.message);
-    throw httpError(503, 'Döviz kuru şu an alınamıyor. Kuru elle girebilirsiniz.');
+    throw httpError(503, 'Exchange rate is not available right now. You can enter the rate manually.');
   }
 
   const rate = Number(data.rate);
   if (!Number.isFinite(rate) || rate <= 0) {
-    throw httpError(503, 'Döviz kuru şu an alınamıyor. Kuru elle girebilirsiniz.');
+    throw httpError(503, 'Exchange rate is not available right now. You can enter the rate manually.');
   }
   return rate;
 }
@@ -36,7 +36,7 @@ export async function getRateToTRY(currency) {
 // If manualRate is given, the API is not called (used when the API is down).
 export async function convertToTRY(originalAmount, currency = 'TRY', manualRate) {
   if (!Number.isInteger(originalAmount) || originalAmount <= 0) {
-    throw httpError(400, 'Tutar pozitif bir tam sayı (kuruş) olmalı');
+    throw httpError(400, 'Amount must be a positive whole number (in kuruş)');
   }
 
   let rate;
@@ -44,7 +44,7 @@ export async function convertToTRY(originalAmount, currency = 'TRY', manualRate)
     rate = 1;
   } else if (manualRate !== undefined && manualRate !== null && manualRate !== '') {
     rate = Number(manualRate);
-    if (!Number.isFinite(rate) || rate <= 0) throw httpError(400, 'Geçersiz döviz kuru');
+    if (!Number.isFinite(rate) || rate <= 0) throw httpError(400, 'Invalid exchange rate');
   } else {
     rate = await getRateToTRY(currency);
   }

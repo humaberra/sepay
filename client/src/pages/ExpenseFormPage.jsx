@@ -44,17 +44,17 @@ export default function ExpenseFormPage({ mode }) {
       else await api.post(`/groups/${group._id}/expenses`, payload);
       navigate(`/groups/${group._id}`, { state: { toast: mode === 'edit' ? 'Expense updated' : 'Expense added' } });
     } catch (err) {
-      setSubmitError(err.message); // message from the backend, e.g. "Katılımcılardan biri grubun üyesi değil"
+      setSubmitError(err.message); // message from the backend, e.g. "One of the participants is not a member of this group"
     } finally {
       setSubmitting(false);
     }
   }
 
-  if (loadError) return <div className="page"><p className="error">{loadError}</p></div>;
-  if (!group) return <div className="page"><p>Loading…</p></div>;
+  if (loadError) return <p className="error">{loadError}</p>;
+  if (!group) return <p className="muted">Loading…</p>;
 
   return (
-    <div className="page page-narrow">
+    <div className="page-narrow">
       <h1>{mode === 'edit' ? 'Edit expense' : 'Add expense'}</h1>
       <p className="muted">{group.name}</p>
       {submitError && <p className="error banner">{submitError}</p>}

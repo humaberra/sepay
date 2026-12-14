@@ -47,11 +47,11 @@ export default function GroupPage() {
     api.get(`/groups/${id}`).then(setGroup).catch((err) => setError(err.message));
   }, [id]);
 
-  if (error) return <div className="page"><p className="error">{error}</p></div>;
-  if (!group) return <div className="page"><p>Loading…</p></div>;
+  if (error) return <p className="error">{error}</p>;
+  if (!group) return <p className="muted">Loading…</p>;
 
   return (
-    <div className="page">
+    <div className="group-page">
       {/* ---------- Header ---------- */}
       <div className="group-header">
         <div>
