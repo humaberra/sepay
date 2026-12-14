@@ -20,8 +20,8 @@ export default function LoginPage() {
 
   function validate() {
     const e = {};
-    if (!EMAIL_REGEX.test(email)) e.email = 'Geçerli bir e-posta adresi girin';
-    if (!password) e.password = 'Şifre zorunludur';
+    if (!EMAIL_REGEX.test(email)) e.email = 'Please enter a valid email address';
+    if (!password) e.password = 'Password is required';
     return e;
   }
 
@@ -38,7 +38,7 @@ export default function LoginPage() {
       login(data.token, data.user); // AuthContext'e kaydet
       navigate('/dashboard');
     } catch (err) {
-      setServerError(err.message); // ör. "E-posta veya şifre hatalı"
+      setServerError(err.message); // ör. "Incorrect email or password"
     } finally {
       setLoading(false);
     }
@@ -54,24 +54,24 @@ export default function LoginPage() {
           {serverError && <div className="form-error">{serverError}</div>}
 
           <div className="field">
-            <label htmlFor="email">E-posta</label>
+            <label htmlFor="email">Email</label>
             <input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
             {errors.email && <span className="field-error">{errors.email}</span>}
           </div>
 
           <div className="field">
-            <label htmlFor="password">Şifre</label>
+            <label htmlFor="password">Password</label>
             <input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
             {errors.password && <span className="field-error">{errors.password}</span>}
           </div>
 
           <button className="btn-primary" type="submit" disabled={loading}>
-            {loading ? 'Giriş yapılıyor…' : 'Giriş yap'}
+            {loading ? 'Logging in…' : 'Log in'}
           </button>
         </form>
 
         <p className="auth-switch">
-          Hesabın yok mu? <Link to="/register">Kayıt ol</Link>
+          Don't have an account? <Link to="/register">Register</Link>
         </p>
       </div>
     </div>

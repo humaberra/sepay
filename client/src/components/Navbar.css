@@ -1,0 +1,65 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 24px;
+  background: #fff;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.navbar-logo {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 16px;
+}
+
+.navbar-links a {
+  color: #475569;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 6px 4px;
+  border-bottom: 2px solid transparent;
+}
+
+.navbar-links a.active {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+}
+
+.navbar-user {
+  margin-left: auto; /* sağa yasla */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar-logout {
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.navbar-logout:hover {
+  background: #f1f5f9;
+}
+
+/* Telefon ekranında adı gizle */
+@media (max-width: 600px) {
+  .navbar { gap: 12px; padding: 10px 12px; }
+  .navbar-name { display: none; }
+}
+
+/* Navbar altındaki sayfa içeriği */
+.page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px;
+}

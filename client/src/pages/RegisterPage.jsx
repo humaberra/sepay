@@ -23,10 +23,10 @@ export default function RegisterPage() {
 
   function validate() {
     const e = {};
-    if (!form.name.trim()) e.name = 'Ad zorunludur';
-    if (!EMAIL_REGEX.test(form.email)) e.email = 'Geçerli bir e-posta adresi girin';
-    if (form.password.length < 8) e.password = 'Şifre en az 8 karakter olmalı';
-    if (form.confirm !== form.password) e.confirm = 'Şifreler eşleşmiyor';
+    if (!form.name.trim()) e.name = 'Name is required';
+    if (!EMAIL_REGEX.test(form.email)) e.email = 'Please enter a valid email address';
+    if (form.password.length < 8) e.password = 'Password must be at least 8 characters';
+    if (form.confirm !== form.password) e.confirm = 'Passwords do not match';
     return e;
   }
 
@@ -44,7 +44,7 @@ export default function RegisterPage() {
       login(data.token, data.user); // kayıt olunca otomatik giriş
       navigate('/dashboard');
     } catch (err) {
-      setServerError(err.message); // ör. "Bu e-posta ile kayıtlı bir hesap var"
+      setServerError(err.message); // ör. "An account with this email already exists"
     } finally {
       setLoading(false);
     }
@@ -54,42 +54,42 @@ export default function RegisterPage() {
     <div className="auth-page">
       <div className="auth-card">
         <h1 className="auth-logo">$ePay</h1>
-        <p className="auth-tagline">Hesap oluştur</p>
+        <p className="auth-tagline">Create your account</p>
 
         <form className="auth-form" onSubmit={handleSubmit} noValidate>
           {serverError && <div className="form-error">{serverError}</div>}
 
           <div className="field">
-            <label htmlFor="name">Ad soyad</label>
+            <label htmlFor="name">Full name</label>
             <input id="name" name="name" value={form.name} onChange={handleChange} />
             {errors.name && <span className="field-error">{errors.name}</span>}
           </div>
 
           <div className="field">
-            <label htmlFor="email">E-posta</label>
+            <label htmlFor="email">Email</label>
             <input id="email" name="email" type="email" value={form.email} onChange={handleChange} />
             {errors.email && <span className="field-error">{errors.email}</span>}
           </div>
 
           <div className="field">
-            <label htmlFor="password">Şifre</label>
+            <label htmlFor="password">Password</label>
             <input id="password" name="password" type="password" value={form.password} onChange={handleChange} />
             {errors.password && <span className="field-error">{errors.password}</span>}
           </div>
 
           <div className="field">
-            <label htmlFor="confirm">Şifre (tekrar)</label>
+            <label htmlFor="confirm">Confirm password</label>
             <input id="confirm" name="confirm" type="password" value={form.confirm} onChange={handleChange} />
             {errors.confirm && <span className="field-error">{errors.confirm}</span>}
           </div>
 
           <button className="btn-primary" type="submit" disabled={loading}>
-            {loading ? 'Kaydediliyor…' : 'Kayıt ol'}
+            {loading ? 'Creating account…' : 'Register'}
           </button>
         </form>
 
         <p className="auth-switch">
-          Zaten hesabın var mı? <Link to="/login">Giriş yap</Link>
+          Already have an account? <Link to="/login">Log in</Link>
         </p>
       </div>
     </div>
