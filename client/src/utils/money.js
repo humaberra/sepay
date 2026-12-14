@@ -25,3 +25,30 @@ export function toKurus(text) {
 export function kurusToInput(kurus) {
   return (kurus / 100).toFixed(2).replace('.', ',');
 }
+
+// ---------- Bakiye ve rapor yardımcıları (Module C, Berra Ceyda) ----------
+
+// Signed amount: 26000 → "+ 260,00 ₺", -4500 → "− 45,00 ₺", 0 → "0,00 ₺"
+export function formatSigned(kurus) {
+  if (!kurus) return formatMoney(0);
+  return `${kurus > 0 ? '+' : '−'} ${formatMoney(Math.abs(kurus))}`;
+}
+
+// CSS class for a balance: green (will receive) / red (owes) / grey (settled)
+export function balanceClass(kurus) {
+  if (kurus > 0) return 'amount-positive';
+  if (kurus < 0) return 'amount-negative';
+  return 'amount-zero';
+}
+
+// "2026-11" → "Nov" (or "Nov 2026" with withYear)
+export function formatMonth(key, withYear = false) {
+  const [y, m] = key.split('-').map(Number);
+  const date = new Date(y, m - 1, 1);
+  return date.toLocaleDateString('en-GB', withYear ? { month: 'short', year: 'numeric' } : { month: 'short' });
+}
+
+// ISO date → "21 Nov"
+export function formatShortDate(value) {
+  return new Date(value).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+}

@@ -1,0 +1,231 @@
+/* =====================================================================
+   Modül C stilleri (Berra Ceyda): Dashboard, Balances ve Reports sekmeleri.
+   Renkler ve ortak sınıflar Azra'nın temasından gelir (index.css, expenses.css).
+   ===================================================================== */
+
+/* ---------- Ortak küçük parçalar ----------
+   .card, .btn, .btn-primary, .btn-secondary, .btn-small Azra'nın temasında (index.css,
+   expenses.css) tanımlı. Aşağıdaki :where() kopyaları sadece o dosyalar henüz yüklenmemişken
+   (ör. önce Dashboard açılınca) devreye girer; özgüllükleri 0 olduğu için temayı ezmez. */
+:where(.page) { max-width: 1000px; margin: 0 auto; padding: 24px; }
+:where(.card) {
+  background: var(--color-surface, #fff);
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: var(--radius, 12px);
+  padding: 20px;
+  box-shadow: var(--shadow, none);
+}
+:where(.btn-small) { padding: 6px 12px; font-size: 14px; }
+:where(.avatar) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  color: #fff;
+  font-weight: 700;
+}
+a.btn { text-decoration: none; display: inline-block; }
+
+/* Modül C'nin kendi yardımcı sınıfları (Azra'nın .muted sınıfı alt boşluk eklediği için ayrı) */
+.mc-muted { color: var(--color-muted, #64748b); margin: 0; }
+.mc-small { font-size: 0.85rem; }
+
+.amount-positive { color: var(--color-positive); }
+.amount-negative { color: var(--color-negative); }
+.amount-zero { color: var(--color-muted, #64748b); }
+.text-strong { color: var(--color-text); }
+
+.error-box,
+.success-box {
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 0 0 16px;
+}
+.error-box { background: #fef2f2; color: var(--color-negative); border: 1px solid #fecaca; }
+.success-box { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; cursor: pointer; }
+
+.empty-state { color: #64748b; text-align: center; padding: 28px 20px; }
+
+.link-button {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+/* ---------- Dashboard ---------- */
+.dashboard .page-title { margin: 0 0 20px; }
+.dashboard h2 { margin: 0 0 12px; }
+.dashboard section + section { margin-top: 32px; }
+
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.summary-value { font-size: 1.6rem; font-weight: 700; margin-top: 6px; }
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.section-header h2 { margin: 0; }
+.section-actions { display: flex; gap: 8px; }
+
+.group-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+.group-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.group-card:hover { border-color: var(--color-primary); box-shadow: 0 2px 10px rgb(15 118 110 / 0.12); }
+.group-card-title { font-weight: 700; font-size: 1.05rem; display: flex; gap: 8px; align-items: center; }
+.group-card-balance { margin-top: 8px; font-weight: 600; }
+
+.recent-list { list-style: none; margin: 0; padding: 0; }
+.recent-list.card { padding: 0; }
+.recent-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  border-bottom: 1px solid #f1f5f9;
+}
+.recent-item:last-child { border-bottom: none; }
+.recent-title { font-weight: 600; }
+.recent-item a { color: var(--color-primary); }
+.recent-amount { font-weight: 700; white-space: nowrap; }
+
+/* ---------- Bakiyeler sekmesi ---------- */
+.balances-tab,
+.reports-tab { display: flex; flex-direction: column; gap: 16px; }
+.balances-tab h3,
+.reports-tab h3 { margin: 0 0 12px; font-size: 1rem; }
+
+.balances-layout,
+.reports-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.balance-list,
+.member-totals,
+.suggestion-list,
+.history-list { list-style: none; margin: 0; padding: 0; }
+
+.balance-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+.balance-row:last-child { border-bottom: none; }
+.balance-name { flex: 1; }
+.balance-amount { font-weight: 700; white-space: nowrap; }
+
+.suggestion {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 12px;
+  align-items: center;
+  padding: 12px;
+  margin-bottom: 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+.suggestion-you-pay { border-color: #fecaca; background: #fef2f2; }
+.suggestion-you-receive { border-color: #bbf7d0; background: #f0fdf4; }
+.suggestion-people { display: flex; align-items: center; gap: 6px; font-weight: 600; flex-wrap: wrap; }
+.suggestion-arrow { color: #94a3b8; margin: 0 2px; }
+.suggestion-amount { font-weight: 700; text-align: right; }
+.suggestion > .btn { grid-column: 1 / -1; justify-self: start; }
+.suggestion .btn-small { padding: 6px 12px; font-size: 14px; }
+.suggestion-confirm { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+.all-settled { color: var(--color-positive); font-weight: 600; margin: 8px 0; }
+
+.history-list { margin-top: 12px; }
+.history-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+.history-amount { font-weight: 600; text-align: right; min-width: 90px; }
+
+/* ---------- Raporlar: kategori çubukları ---------- */
+.category-bars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.category-label { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.bar-track { height: 12px; background: #f1f5f9; border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; background: var(--color-primary); min-width: 4px; }
+.cat-food { background: #f59e0b; }
+.cat-rent { background: #0f766e; }
+.cat-bills { background: #6366f1; }
+.cat-transport { background: #0ea5e9; }
+.cat-shopping { background: #ec4899; }
+.cat-entertainment { background: #a855f7; }
+.cat-other { background: #94a3b8; }
+
+/* ---------- Raporlar: aylık sütun grafik ---------- */
+.monthly-chart {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  height: 220px;
+  overflow-x: auto;
+}
+.month-col {
+  flex: 1;
+  min-width: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.month-value { color: var(--color-muted, #64748b); white-space: nowrap; font-size: 0.7rem; min-height: 1em; }
+.month-bar-area {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end; /* sütunlar alttan büyür */
+  border-bottom: 2px solid #e2e8f0;
+}
+.month-bar {
+  width: 100%;
+  max-width: 44px;
+  margin: 0 auto;
+  background: var(--color-primary);
+  border-radius: 6px 6px 0 0;
+  min-height: 2px;
+  transition: height 0.3s;
+}
+.month-label { color: var(--color-muted, #64748b); text-transform: capitalize; }
+
+/* ---------- Mobil (responsive) ---------- */
+@media (max-width: 720px) {
+  .summary-cards { grid-template-columns: 1fr; gap: 10px; }
+  .summary-value { font-size: 1.35rem; }
+  .balances-layout,
+  .reports-layout { grid-template-columns: 1fr; }
+  .recent-item { padding: 12px 14px; }
+}
