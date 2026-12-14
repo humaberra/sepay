@@ -45,21 +45,21 @@ router.get('/:groupId/settlements', ...member, async (req, res) => {
 router.post('/:groupId/settlements', ...member, async (req, res) => {
   const { from, to, amount, date } = req.body ?? {};
 
-  if (!from || !to) throw httpError(400, 'Ödeyen ve alan kişi zorunludur');
-  if (String(from) === String(to)) throw httpError(400, 'Kişi kendine ödeme yapamaz');
+  if (!from || !to) throw httpError(400, 'Payer and receiver are required');
+  if (String(from) === String(to)) throw httpError(400, 'A person cannot pay themselves');
   if (!Number.isInteger(amount) || amount <= 0) {
-    throw httpError(400, 'Tutar pozitif bir tam sayı (kuruş) olmalı');
+    throw httpError(400, 'Amount must be a positive integer (in kuruş)');
   }
 
   const memberIds = req.group.members.map((m) => m.toString());
   if (!memberIds.includes(String(from)) || !memberIds.includes(String(to))) {
-    throw httpError(400, 'Ödeyen ve alan kişi grubun üyesi olmalı');
+    throw httpError(400, 'Payer and receiver must be members of the group');
   }
 
   let paidAt = new Date();
   if (date !== undefined) {
     paidAt = new Date(date);
-    if (Number.isNaN(paidAt.getTime())) throw httpError(400, 'Geçersiz tarih');
+    if (Number.isNaN(paidAt.getTime())) throw httpError(400, 'Invalid date');
   }
 
   const settlement = await Settlement.create({
