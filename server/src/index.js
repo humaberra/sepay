@@ -5,6 +5,7 @@ import { connectDB } from './config/db.js';
 import authRoutes from './routes/auth.routes.js';
 import userRoutes from './routes/users.routes.js';
 import groupRoutes from './routes/groups.routes.js';
+import expenseRoutes from './routes/expenses.routes.js';
 
 const app = express();
 
@@ -24,6 +25,7 @@ app.get('/api/health', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/groups', groupRoutes);
+app.use('/api', expenseRoutes); // /api/groups/:groupId/expenses ve /api/expenses/:id
 
 // ---------- Bulunamayan adresler (404) ----------
 app.use((req, res) => {
@@ -34,6 +36,8 @@ app.use((req, res) => {
 // Bir route'ta hata fırlatılırsa (throw) Express onu buraya getirir.
 // 4 parametre alması Express'e bunun hata middleware'i olduğunu söyler.
 app.use((err, req, res, next) => {
+  // Mongoose validation errors (e.g. too long description, invalid id) are user errors → 400
+  if (!err.status && (err.name === 'ValidationError' || err.name === 'CastError')) err.status = 400;
    // Sadece beklenmedik sunucu hatalarını (500) terminale yaz; 400/401/404 gibi beklenen hataları değil
   if (!err.status || err.status >= 500) console.error(err);
   res.status(err.status || 500).json({ error: err.message || 'Sunucu hatası' });

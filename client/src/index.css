@@ -4,6 +4,13 @@
   --color-positive: #16a34a;  /* alacaklı (yeşil) */
   --color-negative: #dc2626;  /* borçlu (kırmızı) */
   --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-border: #e2e8f0;
+  --color-muted: #64748b;
+  --color-primary-dark: #115e59;
+  --color-primary-soft: #ccfbf1;
+  --radius: 12px;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
   --color-text: #0f172a;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: var(--color-text);
@@ -12,3 +19,15 @@
 
 * { box-sizing: border-box; }
 body { margin: 0; }
+
+/* ---------- Shared buttons (theme — Azra) ---------- */
+.btn {
+  font: inherit; font-weight: 600;
+  padding: 10px 18px; border-radius: 8px;
+  border: 1px solid transparent; cursor: pointer;
+}
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-primary { background: var(--color-primary); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: var(--color-primary-dark); }
+.btn-secondary { background: #fff; color: var(--color-text); border-color: var(--color-border); }
+.btn-danger { background: var(--color-negative); color: #fff; }
