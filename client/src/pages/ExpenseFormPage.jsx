@@ -44,7 +44,7 @@ export default function ExpenseFormPage({ mode }) {
       else await api.post(`/groups/${group._id}/expenses`, payload);
       navigate(`/groups/${group._id}`, { state: { toast: mode === 'edit' ? 'Expense updated' : 'Expense added' } });
     } catch (err) {
-      setSubmitError(err.message); // message from the backend, e.g. "Katılımcılardan biri grubun üyesi değil"
+      setSubmitError(err.message); // message from the backend, e.g. "One of the participants is not a member of this group"
     } finally {
       setSubmitting(false);
     }

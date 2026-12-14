@@ -5,10 +5,10 @@ import { httpError } from '../utils/httpError.js';
 
 export function splitEqually(amount, participants, paidBy) {
   if (!Number.isInteger(amount) || amount <= 0) {
-    throw httpError(400, 'Tutar pozitif bir tam sayı (kuruş) olmalı');
+    throw httpError(400, 'Amount must be a positive whole number (in kuruş)');
   }
   if (!Array.isArray(participants) || participants.length === 0) {
-    throw httpError(400, 'En az bir katılımcı seçilmeli');
+    throw httpError(400, 'Select at least one participant');
   }
 
   // Count each person once and turn ids into strings

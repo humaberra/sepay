@@ -8,7 +8,7 @@ export const CURRENCIES = ['TRY', 'EUR', 'USD', 'GBP'];
 // Makes sure a money value is a whole number (kuruş)
 const integer = {
   validator: Number.isInteger,
-  message: '{PATH} kuruş cinsinden tam sayı olmalı',
+  message: '{PATH} must be a whole number (in kuruş)',
 };
 
 // One participant's share: { user, amount }
@@ -35,7 +35,7 @@ const expenseSchema = new mongoose.Schema(
     exchangeRate: { // 1 unit of currency = ? TRY (1 for TRY)
       type: Number,
       default: 1,
-      validate: { validator: (rate) => rate > 0, message: 'Döviz kuru 0\'dan büyük olmalı' },
+      validate: { validator: (rate) => rate > 0, message: 'Exchange rate must be greater than 0' },
     },
 
     paidBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
@@ -45,7 +45,7 @@ const expenseSchema = new mongoose.Schema(
       type: [shareSchema],
       validate: {
         validator: (arr) => arr.length > 0,
-        message: 'En az bir katılımcı olmalı',
+        message: 'There must be at least one participant',
       },
     },
 
@@ -61,7 +61,7 @@ expenseSchema.index({ group: 1, date: -1 });
 expenseSchema.pre('validate', function () {
   const total = this.shares.reduce((sum, share) => sum + share.amount, 0);
   if (this.shares.length > 0 && total !== this.amount) {
-    this.invalidate('shares', 'Payların toplamı tutara eşit olmalı');
+    this.invalidate('shares', 'The shares must add up to the total amount');
   }
 });
 

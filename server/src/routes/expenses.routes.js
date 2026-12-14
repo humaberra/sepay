@@ -32,17 +32,17 @@ async function buildExpenseData(body, group, oldExpense) {
   const currency = body.currency || 'TRY';
   const originalAmount = Number(body.originalAmount);
 
-  if (!description || !description.trim()) throw httpError(400, 'Açıklama gerekli');
-  if (category && !CATEGORIES.includes(category)) throw httpError(400, `Geçersiz kategori: ${category}`);
+  if (!description || !description.trim()) throw httpError(400, 'Description is required');
+  if (category && !CATEGORIES.includes(category)) throw httpError(400, `Invalid category: ${category}`);
 
   // Are the payer and all participants members of this group?
   const memberIds = group.members.map((m) => m.toString());
-  if (!memberIds.includes(String(paidBy))) throw httpError(400, 'Ödeyen kişi grubun üyesi değil');
+  if (!memberIds.includes(String(paidBy))) throw httpError(400, 'The payer is not a member of this group');
   if (!Array.isArray(participants) || participants.length === 0) {
-    throw httpError(400, 'En az bir katılımcı seçilmeli');
+    throw httpError(400, 'Select at least one participant');
   }
   if (participants.some((p) => !memberIds.includes(String(p)))) {
-    throw httpError(400, 'Katılımcılardan biri grubun üyesi değil');
+    throw httpError(400, 'One of the participants is not a member of this group');
   }
 
   // When editing, keep the old rate if the currency did not change (old expenses must not change)
@@ -63,9 +63,9 @@ async function buildExpenseData(body, group, oldExpense) {
 
 // Finds the expense and checks that the user is a member of its group
 async function findExpenseForMember(id, userId) {
-  if (!mongoose.isValidObjectId(id)) throw httpError(404, 'Harcama bulunamadı');
+  if (!mongoose.isValidObjectId(id)) throw httpError(404, 'Expense not found');
   const expense = await Expense.findById(id);
-  if (!expense) throw httpError(404, 'Harcama bulunamadı');
+  if (!expense) throw httpError(404, 'Expense not found');
   const group = await loadGroupAsMember(expense.group, userId);
   return { expense, group };
 }
@@ -73,7 +73,7 @@ async function findExpenseForMember(id, userId) {
 // "2026-11-01" → Date (UTC midnight). Invalid text → 400 instead of a database error
 function parseDay(text) {
   const date = new Date(text);
-  if (Number.isNaN(date.getTime())) throw httpError(400, `Geçersiz tarih: ${text}`);
+  if (Number.isNaN(date.getTime())) throw httpError(400, `Invalid date: ${text}`);
   return date;
 }
 
@@ -89,7 +89,7 @@ router.get('/groups/:groupId/expenses', requireAuth, requireGroupMember, async (
   const filter = { group: req.group._id };
 
   if (member) {
-    if (!mongoose.isValidObjectId(member)) throw httpError(400, 'Geçersiz üye filtresi');
+    if (!mongoose.isValidObjectId(member)) throw httpError(400, 'Invalid member filter');
     filter.$or = [{ paidBy: member }, { 'shares.user': member }]; // payer or participant
   }
   if (category) filter.category = category;
@@ -151,7 +151,7 @@ router.put('/expenses/:id', requireAuth, async (req, res) => {
 router.delete('/expenses/:id', requireAuth, async (req, res) => {
   const { expense } = await findExpenseForMember(req.params.id, req.user.id);
   await expense.deleteOne();
-  res.json({ message: 'Harcama silindi' });
+  res.json({ message: 'Expense deleted' });
 });
 
 export default router;
