@@ -22,10 +22,10 @@ router.put('/me', async (req, res) => {
   const name = String(req.body?.name ?? '').trim();
   const avatarColor = req.body?.avatarColor;
 
-  if (!name) throw httpError(400, 'Ad boş olamaz');
-  if (name.length > 50) throw httpError(400, 'Ad en fazla 50 karakter olabilir');
+  if (!name) throw httpError(400, 'Name cannot be empty');
+  if (name.length > 50) throw httpError(400, 'Name can be at most 50 characters');
   if (avatarColor !== undefined && !COLOR_REGEX.test(avatarColor)) {
-    throw httpError(400, 'Renk #RRGGBB biçiminde olmalı');
+    throw httpError(400, 'Color must be in #RRGGBB format');
   }
 
   const user = await User.findById(req.user.id);
@@ -40,12 +40,12 @@ router.put('/me', async (req, res) => {
 // Gövde: { currentPassword, newPassword }
 router.put('/me/password', async (req, res) => {
   const { currentPassword, newPassword } = req.body ?? {};
-  if (!currentPassword || !newPassword) throw httpError(400, 'Mevcut ve yeni şifre zorunludur');
-  if (String(newPassword).length < 8) throw httpError(400, 'Yeni şifre en az 8 karakter olmalı');
+  if (!currentPassword || !newPassword) throw httpError(400, 'Current and new password are required');
+  if (String(newPassword).length < 8) throw httpError(400, 'New password must be at least 8 characters');
 
   const user = await User.findById(req.user.id);
   const ok = await bcrypt.compare(String(currentPassword), user.passwordHash);
-  if (!ok) throw httpError(400, 'Mevcut şifre hatalı');
+  if (!ok) throw httpError(400, 'Current password is incorrect');
 
   user.passwordHash = await bcrypt.hash(String(newPassword), 10);
   await user.save();

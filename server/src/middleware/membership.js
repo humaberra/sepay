@@ -9,12 +9,12 @@ import { httpError } from '../utils/httpError.js';
 //   PUT /api/expenses/:id  →  önce harcamayı bulun, sonra:
 //   await loadGroupAsMember(expense.group, req.user.id);
 export async function loadGroupAsMember(groupId, userId) {
-  if (!mongoose.isValidObjectId(groupId)) throw httpError(404, 'Grup bulunamadı');
+  if (!mongoose.isValidObjectId(groupId)) throw httpError(404, 'Group not found');
   const group = await Group.findById(groupId);
-  if (!group) throw httpError(404, 'Grup bulunamadı');
+  if (!group) throw httpError(404, 'Group not found');
 
   const isMember = group.members.some((m) => m.toString() === userId);
-  if (!isMember) throw httpError(403, 'Bu grubun üyesi değilsiniz');
+  if (!isMember) throw httpError(403, 'You are not a member of this group');
   return group;
 }
 
