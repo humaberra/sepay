@@ -95,3 +95,63 @@ Authorization: Bearer {{login2.response.body.token}}
 ### İkinci kullanıcı grubu silmeye çalışır (403 dönmeli — önce tekrar "katılır" isteğini gönder)
 DELETE http://localhost:5000/api/groups/{{createGroup.response.body._id}}
 Authorization: Bearer {{login2.response.body.token}}
+
+### ================= MODÜL C: BAKİYELER, ÖDEMELER, RAPORLAR =================
+# Önce ikinci kullanıcı grupta olmalı: yukarıdaki "davet koduyla katılır" isteğini
+# (gerekirse tekrar) gönder. Sonra aşağıdan sırayla devam et.
+
+### Test harcaması: 1. kullanıcı 400 ₺ öder, iki kişi eşit böler (Modül B endpoint'i)
+POST http://localhost:5000/api/groups/{{createGroup.response.body._id}}/expenses
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
+
+{
+  "description": "Groceries",
+  "category": "Food",
+  "currency": "TRY",
+  "originalAmount": 40000,
+  "paidBy": "{{login.response.body.user.id}}",
+  "participants": ["{{login.response.body.user.id}}", "{{login2.response.body.user.id}}"]
+}
+
+### Grup bakiyeleri + sadeleştirilmiş ödeme listesi
+# @name balances
+GET http://localhost:5000/api/groups/{{createGroup.response.body._id}}/balances
+Authorization: Bearer {{login.response.body.token}}
+
+### Ödeme kaydet ("Mark as paid") — ilk önerilen ödeme
+POST http://localhost:5000/api/groups/{{createGroup.response.body._id}}/settlements
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
+
+{
+  "from": "{{balances.response.body.suggestions[0].from.id}}",
+  "to": "{{balances.response.body.suggestions[0].to.id}}",
+  "amount": {{balances.response.body.suggestions[0].amount}}
+}
+
+### Hatalı ödeme: kuruş tam sayı değil (400 dönmeli)
+POST http://localhost:5000/api/groups/{{createGroup.response.body._id}}/settlements
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
+
+{
+  "from": "{{login.response.body.user.id}}",
+  "to": "{{login2.response.body.user.id}}",
+  "amount": 12.5
+}
+
+### Ödeme geçmişi
+GET http://localhost:5000/api/groups/{{createGroup.response.body._id}}/settlements
+Authorization: Bearer {{login.response.body.token}}
+
+### Raporlar (kategori, ay, üye toplamları)
+GET http://localhost:5000/api/groups/{{createGroup.response.body._id}}/reports
+Authorization: Bearer {{login.response.body.token}}
+
+### Dashboard (tüm gruplardaki toplamlar)
+GET http://localhost:5000/api/dashboard
+Authorization: Bearer {{login.response.body.token}}
+
+### Dashboard token olmadan (401 dönmeli)
+GET http://localhost:5000/api/dashboard
