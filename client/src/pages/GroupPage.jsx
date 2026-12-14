@@ -5,6 +5,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { api } from '../api/client.js';
 import ExpensesTab from '../components/ExpensesTab.jsx';
+import BalancesTab from '../components/balances/BalancesTab.jsx';
+import ReportsTab from '../components/reports/ReportsTab.jsx';
 import Toast from '../components/Toast.jsx';
 import '../styles/expenses.css';
 
@@ -76,10 +78,8 @@ export default function GroupPage() {
 
       {/* ---------- Tab content ---------- */}
       {activeTab === 'expenses' && <ExpensesTab group={group} showToast={setToast} />}
-      {/* Berra Ceyda: replace with <BalancesTab group={group} showToast={setToast} /> */}
-      {activeTab === 'balances' && <ComingSoon name="Balances" />}
-      {/* Berra Ceyda: replace with <ReportsTab group={group} /> */}
-      {activeTab === 'reports' && <ComingSoon name="Reports" />}
+      {activeTab === 'balances' && <BalancesTab group={group} showToast={setToast} />}
+      {activeTab === 'reports' && <ReportsTab group={group} />}
       {/* Hüma Berra: replace with <SettingsTab group={group} onChange={setGroup} /> */}
       {activeTab === 'settings' && <ComingSoon name="Settings" />}
 
