@@ -6,7 +6,7 @@ $ePay is a web application for sharing group expenses. Flatmates, friends on a t
 
 Web Programming course project, 2026.
 
-**Live demo:** _coming soon_
+**Live demo:** https://sepay-brown.vercel.app
 
 ---
 
@@ -143,6 +143,35 @@ Errors always have the same shape: `{ "error": "message" }`.
 - **Database index** on `{ group, date }`, so listing a group's expenses by date stays fast.
 
 **Frontend:** landing page, group page with tabs, expense form (with live TRY preview), expense list, filter bar, confirmation modal and toast messages. UI theme and screens are in Figma.
+
+## Module C: Balances, settlements, reports and dashboard (Berra Ceyda Umutlu)
+
+**What it does**
+- **Balances** (`services/balance.service.js`): for each member, `balance = paid − share + sent − received`. A positive balance means the member should receive money, a negative balance means they owe money. Balances are **calculated on every request and never stored**, so they are always in sync with expenses and payments.
+- **Debt simplification** (`services/simplify.js`): a greedy algorithm. In each step the member who owes the most pays the member who is owed the most, as much as possible. This needs at most **n − 1 payments** for n members. Ties are sorted by user id, so the result is always the same. The Balances tab also shows how many payments would be needed *without* simplification, so the saving is visible.
+- **Settlements** (`models/Settlement.js`, `routes/balances.routes.js`): "Mark as paid" records a payment `{ from, to, amount, date }`. The API checks that both people are group members, that they are different people, and that the amount is a positive whole number of kuruş. The group page lists the payment history, newest first.
+- **Reports** (`services/report.service.js`): spending by category (with percentages), by month and by member. Months are counted in Turkish time (Europe/Istanbul), and months with no spending are shown as 0, so the chart has no gaps.
+- **Dashboard** (`routes/dashboard.routes.js`): your total "to receive", "to pay" and net balance across all groups, each group with your balance in it, and your 5 most recent expenses. It loads all expenses and all settlements with one query each, not one query per group.
+
+**Design decisions**
+- **No stored balances:** storing them would mean updating them on every add, edit and delete, and one missed update would make them wrong forever. Calculating them from the data is always correct.
+- **Former members** who left a group still appear in the balances if they still owe or are owed money, so no debt silently disappears.
+- **Charts without a library:** the category and monthly bars are plain CSS, which keeps the bundle small.
+- **Unit tests** (`server/test/balance.test.js`, run with `npm test`): 10 tests, including the example from the proposal (3 people → 2 payments) and 200 random groups that must always end with every balance at 0.
+
+**Frontend:** Dashboard page with summary cards and group cards, the Balances tab (member balances, suggested payments with a confirm step before "Mark as paid", payment history) and the Reports tab (category and monthly bar charts, spending per member).
+
+## Deployment
+
+| Part | Platform |
+|---|---|
+| Frontend | Vercel: https://sepay-brown.vercel.app |
+| Backend | Render web service (root `server`, `npm install`, `npm start`, health check `/api/health`) |
+| Database | MongoDB Atlas |
+
+`client/vercel.json` forwards every `/api/...` request to the Render backend and sends all other paths to `index.html`, so React Router pages also work after a refresh. Because the browser only talks to the Vercel address, no CORS setup is needed in production. The secrets (`MONGODB_URI`, `JWT_SECRET`) are set in Render's environment settings, never in the repository.
+
+> The backend uses Render's free plan, which sleeps after a period without requests. The first request after that can take about a minute.
 
 ## Team conventions
 
