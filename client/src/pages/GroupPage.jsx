@@ -7,6 +7,7 @@ import { api } from '../api/client.js';
 import ExpensesTab from '../components/ExpensesTab.jsx';
 import BalancesTab from '../components/balances/BalancesTab.jsx';
 import ReportsTab from '../components/reports/ReportsTab.jsx';
+import SettingsTab from '../components/SettingsTab.jsx';
 import Toast from '../components/Toast.jsx';
 import '../styles/expenses.css';
 
@@ -18,11 +19,6 @@ const TABS = [
   { key: 'reports', label: 'Reports' },
   { key: 'settings', label: 'Settings' },
 ];
-
-// Temporary content until teammates add their tabs
-function ComingSoon({ name }) {
-  return <div className="card muted">{name} tab is coming soon.</div>;
-}
 
 export default function GroupPage() {
   const { id } = useParams();
@@ -80,8 +76,7 @@ export default function GroupPage() {
       {activeTab === 'expenses' && <ExpensesTab group={group} showToast={setToast} />}
       {activeTab === 'balances' && <BalancesTab group={group} showToast={setToast} />}
       {activeTab === 'reports' && <ReportsTab group={group} />}
-      {/* Hüma Berra: replace with <SettingsTab group={group} onChange={setGroup} /> */}
-      {activeTab === 'settings' && <ComingSoon name="Settings" />}
+      {activeTab === 'settings' && <SettingsTab group={group} onChange={setGroup} showToast={setToast} />}
 
       <Toast toast={toast} onClose={closeToast} />
     </div>

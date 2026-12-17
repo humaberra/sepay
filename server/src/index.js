@@ -20,7 +20,7 @@ app.use(express.json());
 // ---------- Route'lar ----------
 // Sunucunun ayakta olduğunu test etmek için basit bir endpoint.
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', message: '$ePay API çalışıyor' });
+  res.json({ status: 'ok', message: '$ePay API is running' });
 });
 
 // Modül route'ları
@@ -33,7 +33,7 @@ app.use('/api/dashboard', dashboardRoutes);
 
 // ---------- Bulunamayan adresler (404) ----------
 app.use((req, res) => {
-  res.status(404).json({ error: 'Endpoint bulunamadı' });
+  res.status(404).json({ error: 'endpoint not found' });
 });
 
 // ---------- Merkezi hata yakalayıcı ----------
@@ -44,7 +44,7 @@ app.use((err, req, res, next) => {
   if (!err.status && (err.name === 'ValidationError' || err.name === 'CastError')) err.status = 400;
    // Sadece beklenmedik sunucu hatalarını (500) terminale yaz; 400/401/404 gibi beklenen hataları değil
   if (!err.status || err.status >= 500) console.error(err);
-  res.status(err.status || 500).json({ error: err.message || 'Sunucu hatası' });
+  res.status(err.status || 500).json({ error: err.message || 'Server error' });
 });
 
 // ---------- Sunucuyu başlat ----------
