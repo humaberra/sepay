@@ -1,0 +1,144 @@
+/* Settings sekmesi. .field, .btn-primary, .btn-secondary, .type-options
+   AuthPages.css ve GroupForms.css'ten gelir. */
+.settings-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 640px;
+}
+
+.settings-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+}
+
+.settings-card .section-title {
+  margin: 0 0 14px;
+  font-size: 1.1rem;
+}
+
+/* ---------- Üye listesi ---------- */
+.member-list {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+}
+
+.member-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.member-row:last-child {
+  border-bottom: none;
+}
+
+.member-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.member-name {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.member-email {
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.badge-creator {
+  background: #f0fdfa;
+  color: var(--color-primary);
+}
+
+/* ---------- Davet kodu ---------- */
+.invite-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+
+.invite-label {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.invite-value {
+  font-family: monospace;
+  font-size: 1.5rem;
+  letter-spacing: 0.3em;
+  font-weight: 700;
+  user-select: all; /* tek tıkla tamamı seçilsin */
+}
+
+.hint {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+/* ---------- Tehlikeli işlemler ---------- */
+.danger-zone {
+  border: 1px solid #fecaca;
+}
+
+.danger-zone .section-title {
+  color: var(--color-negative, #dc2626);
+}
+
+.danger-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.danger-row .hint {
+  margin-top: 2px;
+}
+
+.btn-danger {
+  flex-shrink: 0;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--color-negative, #dc2626);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-danger:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 520px) {
+  .danger-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
