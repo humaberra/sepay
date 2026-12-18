@@ -6,7 +6,9 @@ $ePay is a web application for sharing group expenses. Flatmates, friends on a t
 
 Web Programming course project, 2026.
 
-**Live demo:** https://sepay-brown.vercel.app
+**GitHub repository:** https://github.com/humaberra/sepay
+
+**Live demo:** https://sepay-brown.vercel.app (demo account: `ali@demo.sepay` / `SepayDemo2026`; the backend sleeps when idle, so the first request can take up to a minute)
 
 ---
 
@@ -71,7 +73,7 @@ sepay/
 
 ## Getting started
 
-You need **Node.js 20+** and a **MongoDB Atlas** connection string.
+You need **Node.js 20+** and a **MongoDB** database: either a free [MongoDB Atlas](https://www.mongodb.com/atlas) cluster or MongoDB installed on your computer.
 
 Open two terminals: one for the backend, one for the frontend.
 
@@ -83,7 +85,7 @@ cp .env.example .env
 npm run dev
 ```
 Fill in `server/.env`:
-- `MONGODB_URI`: your MongoDB Atlas connection string. **Never commit this to GitHub.**
+- `MONGODB_URI`: your MongoDB connection string. With a local MongoDB use `mongodb://127.0.0.1:27017/sepay`; with Atlas use the `mongodb+srv://...` string from the Atlas "Connect" dialog. **Never commit this to GitHub.**
 - `JWT_SECRET`: any long random text.
 - `PORT` and `CLIENT_URL`: keep the example values.
 
