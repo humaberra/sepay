@@ -8,6 +8,8 @@ Web Programming course project, 2026.
 
 **GitHub repository:** https://github.com/humaberra/sepay
 
+**Figma design:** https://www.figma.com/design/GIKfDYI2bgpX6moaNnALSj/-ePay-%E2%80%93-UI-Design
+
 **Live demo:** https://sepay-brown.vercel.app (demo account: `ali@demo.sepay` / `SepayDemo2026`; the backend sleeps when idle, so the first request can take up to a minute)
 
 ---
