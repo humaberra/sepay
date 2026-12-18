@@ -33,7 +33,7 @@ app.use('/api/dashboard', dashboardRoutes);
 
 // ---------- Bulunamayan adresler (404) ----------
 app.use((req, res) => {
-  res.status(404).json({ error: 'endpoint not found' });
+  res.status(404).json({ error: 'Endpoint not found' });
 });
 
 // ---------- Merkezi hata yakalayıcı ----------

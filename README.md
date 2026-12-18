@@ -63,8 +63,8 @@ sepay/
     └── src/
         ├── api/client.js    one helper for all API calls (api.get/post/put/del)
         ├── context/         AuthContext (the logged-in user)
-        ├── components/      shared UI: Navbar, Modal, Toast, ExpenseForm, balances/, reports/ ...
-        ├── pages/           Landing, Login, Register, Dashboard, Group, Expense form
+        ├── components/      shared UI: Navbar, Avatar, SettingsTab, Modal, Toast, ExpenseForm, balances/, reports/ ...
+        ├── pages/           Landing, Login, Register, Dashboard, Create/Join group, Group, Expense form, Profile
         ├── styles/          CSS per module
         └── utils/money.js   money formatting helpers
 ```
@@ -128,6 +128,25 @@ All endpoints start with `/api`. Except register and login, every endpoint needs
 | GET | `/dashboard` | Totals across all your groups | C |
 
 Errors always have the same shape: `{ "error": "message" }`.
+
+## Module A: Users, authentication and groups (Hüma Berra Kolukısa)
+
+**What it does**
+- **Register and log in** (`routes/auth.routes.js`): passwords are hashed with **bcryptjs** (10 salt rounds) and never sent back to the client. Emails are unique and stored in lowercase. Passwords need at least 8 characters. Both endpoints return `{ token, user }`.
+- **JWT authentication** (`middleware/auth.js`): the token is valid for 7 days. `requireAuth` reads the `Authorization: Bearer` header, checks the token and puts the user in `req.user`. A missing or invalid token returns `401`.
+- **Profile** (`routes/users.routes.js`): change your name and avatar color (`#RRGGBB`). Changing the password needs the current password first.
+- **Groups** (`routes/groups.routes.js`): create a group (Home, Trip, Project, Other), list your groups, edit the name, description and type.
+- **Invite codes:** every group gets a random 6-character code. Characters that are easy to mix up (`0/O`, `1/I`) are left out, and the code is checked to be unique. Anyone with the code can join from "Join a group".
+- **Leave and delete:** members can leave a group. The creator cannot leave, but can delete the group, which also deletes its expenses and settlements.
+- **Membership check** (`middleware/membership.js`): `requireGroupMember` makes sure only members can see or change a group (`403` otherwise). Modules B and C use the same middleware for their group endpoints.
+
+**Design decisions**
+- **One central error handler:** routes only `throw httpError(status, message)`. Express 5 passes errors from async routes to the handler automatically, so the routes stay short and every error has the same `{ error }` shape. Mongoose validation and invalid id errors become `400`.
+- **Public user fields only:** `toPublicUser()` returns `{ id, name, email, avatarColor }`, so the password hash can never leak into an API response.
+- **Login stays after a refresh:** the token and user are kept in `localStorage`. `AuthContext` (with `useReducer`) shares the logged-in user with every page, and `ProtectedRoute` sends logged-out visitors to `/login`.
+- **One API helper:** `api/client.js` adds the token to every request and turns server errors into JavaScript errors, so every page handles errors the same way.
+
+**Frontend:** Login and Register pages with form validation, Navbar with avatar, Create Group and Join Group pages, the group Settings tab (members, invite code with a copy button, edit group, leave or delete) and the Profile page (name, avatar color, password change).
 
 ## Module B: Expenses, currency and history (Azra Ucun)
 
